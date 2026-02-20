@@ -1,0 +1,35 @@
+[project]
+name = "grada-emotion"
+version = "0.1.0"
+description = "Facial emotion recognition with EfficientNet-B1/B4 models"
+authors = [
+    {name = "Denis Dresvyanskiy"}
+]
+license = {text = "Apache-2.0"}
+requires-python = ">=3.12,<3.15"
+dependencies = [
+    "torch (>=2.10.0,<3.0.0)",
+    "torchvision (>=0.25.0,<0.26.0)",
+    "numpy (>=2.4.2,<3.0.0)",
+    "retina-face (>=0.0.17)",
+    "Pillow (>=10.0.0)",
+    "pandas (>=2.0.0)",
+]
+
+[tool.poetry.group.dev.dependencies]
+ruff = ">=0.9.0"
+pytest = ">=8.0.0"
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
