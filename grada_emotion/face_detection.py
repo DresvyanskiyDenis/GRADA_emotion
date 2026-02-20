@@ -4,7 +4,6 @@ Detects faces in images and returns cropped face regions ready for preprocessing
 """
 
 from pathlib import Path
-from typing import Union
 
 import numpy as np
 from PIL import Image
@@ -12,7 +11,7 @@ from retinaface import RetinaFace
 
 
 def detect_and_crop_faces(
-    image: Union[str, Path, np.ndarray],
+    image: str | Path | np.ndarray,
     threshold: float = 0.9,
 ) -> list[np.ndarray]:
     """Detect faces and return cropped face regions.

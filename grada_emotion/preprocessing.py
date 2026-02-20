@@ -7,8 +7,6 @@ Replicates the exact preprocessing used during training:
 WARNING: Altering this pipeline will produce incorrect predictions.
 """
 
-from typing import Union
-
 import numpy as np
 import torch
 from PIL import Image
@@ -24,9 +22,7 @@ MODEL_INPUT_SIZES = {
 }
 
 
-def resize_image_saving_aspect_ratio(
-    image: Union[torch.Tensor, np.ndarray], expected_size: int
-) -> Union[torch.Tensor, np.ndarray]:
+def resize_image_saving_aspect_ratio(image: torch.Tensor | np.ndarray, expected_size: int) -> torch.Tensor | np.ndarray:
     """Resize image preserving aspect ratio, pad shorter side with black to make square."""
     if isinstance(image, torch.Tensor):
         im = image.permute(1, 2, 0).cpu().detach().numpy()
@@ -58,7 +54,7 @@ def normalize_image(image: torch.Tensor) -> torch.Tensor:
     return image
 
 
-def preprocess_face(image: Union[torch.Tensor, np.ndarray], model_variant: str) -> torch.Tensor:
+def preprocess_face(image: torch.Tensor | np.ndarray, model_variant: str) -> torch.Tensor:
     """Full preprocessing pipeline: resize + normalize."""
     expected_size = MODEL_INPUT_SIZES[model_variant]
     resized = resize_image_saving_aspect_ratio(image, expected_size)

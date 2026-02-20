@@ -1,7 +1,6 @@
 """Tests for EmotionPredictor high-level API."""
 
 import numpy as np
-import torch
 
 from grada_emotion.predictor import EMOTION_LABELS, EmotionPredictor, PredictionResult
 

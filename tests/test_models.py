@@ -1,7 +1,6 @@
 """Tests for EfficientNet-B1/B4 model definitions and weight loading."""
 
 import torch
-import pytest
 
 from grada_emotion.models import (
     Modified_EfficientNet_B1,

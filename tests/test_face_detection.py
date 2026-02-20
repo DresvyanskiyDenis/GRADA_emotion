@@ -1,4 +1,5 @@
 import numpy as np
+
 from grada_emotion.face_detection import detect_and_crop_faces
 
 

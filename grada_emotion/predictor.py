@@ -2,7 +2,6 @@
 
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Optional, Union
 
 import numpy as np
 import torch
@@ -13,14 +12,14 @@ from grada_emotion.models import load_model
 from grada_emotion.preprocessing import preprocess_face
 
 EMOTION_LABELS: list[str] = [
-    "Neutral",    # 0
+    "Neutral",  # 0
     "Happiness",  # 1
-    "Sadness",    # 2
-    "Surprise",   # 3
-    "Fear",       # 4
-    "Disgust",    # 5
-    "Anger",      # 6
-    "Contempt",   # 7
+    "Sadness",  # 2
+    "Surprise",  # 3
+    "Fear",  # 4
+    "Disgust",  # 5
+    "Anger",  # 6
+    "Contempt",  # 7
 ]
 
 
@@ -47,17 +46,13 @@ class EmotionPredictor:
         self,
         model_variant: str = "b4",
         device: str = "cpu",
-        weights_path: Optional[Union[str, Path]] = None,
+        weights_path: str | Path | None = None,
     ) -> None:
         self.model_variant = model_variant
         self.device = device
-        self.model = load_model(
-            variant=model_variant, device=device, weights_path=weights_path
-        )
+        self.model = load_model(variant=model_variant, device=device, weights_path=weights_path)
 
-    def predict_from_face(
-        self, face_image: Union[np.ndarray, torch.Tensor]
-    ) -> PredictionResult:
+    def predict_from_face(self, face_image: np.ndarray | torch.Tensor) -> PredictionResult:
         """Predict emotions from a pre-cropped face image.
 
         Args:
@@ -80,9 +75,7 @@ class EmotionPredictor:
             reg_out = self.model.regression(x)
 
         probs = torch.softmax(cls_out, dim=-1).cpu().numpy().squeeze()
-        expressions = {
-            label: float(probs[i]) for i, label in enumerate(EMOTION_LABELS)
-        }
+        expressions = {label: float(probs[i]) for i, label in enumerate(EMOTION_LABELS)}
 
         reg_values = reg_out.cpu().numpy().squeeze()
         valence = float(reg_values[0])
@@ -97,7 +90,7 @@ class EmotionPredictor:
 
     def predict_from_image(
         self,
-        image: Union[str, Path, np.ndarray],
+        image: str | Path | np.ndarray,
         detection_threshold: float = 0.9,
     ) -> list[PredictionResult]:
         """Detect faces in image and predict emotions for each.

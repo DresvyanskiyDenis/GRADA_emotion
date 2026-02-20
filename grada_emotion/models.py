@@ -6,7 +6,6 @@ Ported from https://github.com/DresvyanskiyDenis/datatools/blob/master/pytorch_u
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Optional
 
 import torch
 from torch import nn
@@ -45,8 +44,8 @@ class Modified_EfficientNet_B1(nn.Module):
         self,
         pretrained: bool = True,
         embeddings_layer_neurons: int = 256,
-        num_classes: Optional[int] = None,
-        num_regression_neurons: Optional[int] = None,
+        num_classes: int | None = None,
+        num_regression_neurons: int | None = None,
     ) -> None:
         super().__init__()
 
@@ -116,8 +115,8 @@ class Modified_EfficientNet_B4(nn.Module):
         self,
         pretrained: bool = True,
         embeddings_layer_neurons: int = 256,
-        num_classes: Optional[int] = None,
-        num_regression_neurons: Optional[int] = None,
+        num_classes: int | None = None,
+        num_regression_neurons: int | None = None,
     ) -> None:
         super().__init__()
 
@@ -170,7 +169,7 @@ class Modified_EfficientNet_B4(nn.Module):
 def load_model(
     variant: str,
     device: torch.device | str = "cpu",
-    weights_path: Optional[str | Path] = None,
+    weights_path: str | Path | None = None,
 ) -> Modified_EfficientNet_B1 | Modified_EfficientNet_B4:
     """Factory function to create a model and load pretrained weights.
 

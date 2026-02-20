@@ -38,9 +38,7 @@ def main() -> None:
     predictor = EmotionPredictor(model_variant=args.model, device=args.device)
 
     print(f"Processing: {args.image}")
-    results = predictor.predict_from_image(
-        args.image, detection_threshold=args.threshold
-    )
+    results = predictor.predict_from_image(args.image, detection_threshold=args.threshold)
 
     if not results:
         print("No faces detected.")
@@ -49,9 +47,7 @@ def main() -> None:
     for i, result in enumerate(results):
         print(f"\n--- Face {i + 1} ---")
         print("Expressions:")
-        for emotion, prob in sorted(
-            result.expressions.items(), key=lambda x: x[1], reverse=True
-        ):
+        for emotion, prob in sorted(result.expressions.items(), key=lambda x: x[1], reverse=True):
             bar = "#" * int(prob * 40)
             print(f"  {emotion:12s} {prob:.3f} {bar}")
         print(f"Valence: {result.valence:.3f}")
