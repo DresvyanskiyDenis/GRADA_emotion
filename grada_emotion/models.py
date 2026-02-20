@@ -170,12 +170,15 @@ class Modified_EfficientNet_B4(nn.Module):
 def load_model(
     variant: str,
     device: torch.device | str = "cpu",
+    weights_path: Optional[str | Path] = None,
 ) -> Modified_EfficientNet_B1 | Modified_EfficientNet_B4:
     """Factory function to create a model and load pretrained weights.
 
     Args:
         variant: ``"b1"`` or ``"b4"``.
         device: Target device for the model and weights.
+        weights_path: Optional custom path to ``.pth`` weights file.
+            If ``None``, uses the default path under ``weights/``.
 
     Returns:
         Model in eval mode with loaded weights.
@@ -189,7 +192,7 @@ def load_model(
         msg = f"Unknown variant {variant!r}. Choose 'b1' or 'b4'."
         raise ValueError(msg)
 
-    weight_path = WEIGHTS_DIR / _WEIGHT_FILES[variant]
+    weight_path = Path(weights_path) if weights_path else WEIGHTS_DIR / _WEIGHT_FILES[variant]
     if not weight_path.exists():
         msg = f"Weight file not found: {weight_path}"
         raise FileNotFoundError(msg)
